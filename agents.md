@@ -96,6 +96,40 @@ Todo agente o desarrollador que genere, modifique o audite código en este repos
 * Proveer en la barra superior un selector global de visualización de divisas (`USD`, `EUR`, `Moneda Local`).
 * Al alternar la divisa, todas las tablas de finanzas deben recalcular su equivalencia en tiempo real utilizando la tasa provista por el backend.
 
+#### D. Estándar Visual Corporativo Fintech B2B "80% Claro / 20% Marca Oscura" (Web Admin)
+Toda la interfaz del portal administrativo web se rige bajo la regla arquitectónica de **80% Claro / 20% Marca Oscura**, inspirada en la banca corporativa moderna y plataformas Fintech institucionales:
+
+1. **Barra Lateral (Sidebar) y Encabezado de Marca (20% Oscuro):**
+   * **Fondo Obsidiana Corporativo:** `#0B1622`.
+   * **Texto Claro:** `#F8FAFC` (secundario `#94A3B8`).
+   * **Logotipo y Acentos Eléctricos:** Cian Eléctrico `#00A8E8`.
+   * **Navegación Activa:** Fondo translúcido suave `rgba(0, 168, 232, 0.12)` con indicador de borde y acento tipográfico en `#00A8E8`.
+   * **Tarjeta de Perfil Inferior:** `#0E1E2E` con borde `#1E293B` y botón de salida institucional.
+
+2. **Área de Trabajo Principal y Header Superior (80% Claro):**
+   * **Fondo General del Viewport:** Gris hielo suave `#F8FAFC`.
+   * **Header Superior:** Fondo `#FFFFFF`, borde inferior sutil `#E2E8F0` (1px), selector de divisas y tasas dinámicas (USD $ | Bs. Tasa BCV) con borde `#E2E8F0` y fondo blanco.
+   * **Tarjetas, Contenedores y Modales:** Fondo blanco puro `#FFFFFF`, bordes perimetrales sutiles `#E2E8F0` (1px) y sombras suaves (`shadow-sm` / `shadow-md`).
+   * **Tablas Financieras y Conciliación:** Encabezados con fondo `#F1F5F9` y texto `#475569`, filas con hover interactivo `#F8FAFC`, montos financieros alineados a la derecha con tipografía tabular (`tabular-nums font-mono`).
+
+3. **Tipografía de Alto Contraste (Cumplimiento WCAG AAA):**
+   * **Texto Principal:** Azul marino pizarra `#0F172A`.
+   * **Texto Secundario:** Pizarra intermedio `#475569`.
+   * **Texto Apagado, Metadatos y Labels:** Pizarra suave `#64748B`.
+
+4. **Botones y Acciones Primarias:**
+   * **Botón Principal:** Fondo azul cian corporativo `#0284C7` (hover `#0369A1`), texto blanco `#FFFFFF` y bordes redondeados `rounded-xl`.
+   * **Botones Secundarios:** Fondo blanco `#FFFFFF`, borde `#E2E8F0`, texto `#475569` (hover `#F1F5F9`).
+
+5. **Semáforo de Estados Financieros (Badges / Pills Fiduciarios):**
+   * **Solvente / Conciliado / Aprobado:** Texto `#15803D` sobre fondo `#DCFCE7` (borde `#BBF7D0`).
+   * **Por Verificar / Pendiente / En Revisión:** Texto `#B45309` sobre fondo `#FEF3C7` (borde `#FDE68A`).
+   * **Morosidad / Urgente / Bloqueado:** Texto `#B91C1C` sobre fondo `#FEE2E2` (borde `#FECACA`).
+
+6. **Landing Page y Pantalla de Inicio de Sesión (Login):**
+   * **Sección Hero y Emblema de Marca:** Mantienen el fondo oscuro `#0B1622` para proyectar el prestigio fiduciario de la marca TEPUY CONDO NEXUS.
+   * **Secciones Inferiores y Formularios:** Convertidas al estándar claro corporativo (`#FFFFFF` y `#F8FAFC`), incluyendo los 4 Pilares Tecnológicos, Matriz de Planes, Calculadora Dinámica de Licencias y Formulario de Inbound Leads B2B.
+
 ---
 
 ### 2.3 Aplicación Móvil del Residente (`mobile-app-flutter`)

@@ -50,25 +50,25 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="relative w-full max-w-xl rounded-2xl border border-slate-700 bg-[#0B0F19] p-6 shadow-2xl my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto">
+      <div className="relative w-full max-w-xl rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-2xl my-8">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
+          className="absolute top-4 right-4 rounded-lg p-2 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors cursor-pointer"
           aria-label={t('common.cancel')}
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="flex items-center gap-3 mb-5">
-          <div className="rounded-xl bg-cyan-950/60 border border-cyan-800 p-2.5 text-cyan-400">
+          <div className="rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] p-2.5 text-[#0284C7]">
             <Building2 className="h-6 w-6" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="text-lg font-bold text-[#0F172A]">
               {t('buildings.createTitle')}
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#64748B]">
               Genera la licencia operativa con filtrado automático por Tenant ID
             </p>
           </div>
@@ -77,7 +77,7 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                 {t('buildings.form.name')} *
               </label>
               <input
@@ -87,12 +87,12 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
                 value={formData.name}
                 onChange={handleChange}
                 placeholder={t('buildings.form.namePlaceholder')}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none shadow-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                 {t('buildings.form.codeId')} *
               </label>
               <input
@@ -102,14 +102,14 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
                 value={formData.code_id}
                 onChange={handleChange}
                 placeholder={t('buildings.form.codeIdPlaceholder')}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none uppercase font-mono"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none uppercase font-mono shadow-sm"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                 {t('buildings.form.taxId')} *
               </label>
               <input
@@ -119,12 +119,12 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
                 value={formData.tax_id}
                 onChange={handleChange}
                 placeholder={t('buildings.form.taxIdPlaceholder')}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none uppercase"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none uppercase shadow-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                 {t('buildings.form.city')} *
               </label>
               <input
@@ -134,13 +134,13 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
                 value={formData.city}
                 onChange={handleChange}
                 placeholder={t('buildings.form.cityPlaceholder')}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none shadow-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-bold text-[#0F172A] mb-1">
               {t('buildings.form.address')} *
             </label>
             <input
@@ -150,13 +150,13 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
               value={formData.address}
               onChange={handleChange}
               placeholder={t('buildings.form.addressPlaceholder')}
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none shadow-sm"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                 Unidades *
               </label>
               <input
@@ -166,12 +166,12 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
                 required
                 value={formData.total_units}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none font-mono"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none font-mono shadow-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                 Límite Licencia *
               </label>
               <input
@@ -181,19 +181,19 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
                 required
                 value={formData.max_allowed_units}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none font-mono"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none font-mono shadow-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                 Moneda Base *
               </label>
               <select
                 name="base_currency"
                 value={formData.base_currency}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none shadow-sm cursor-pointer"
               >
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
@@ -203,18 +203,18 @@ export const CreateBuildingModal: React.FC<CreateBuildingModalProps> = ({ isOpen
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-slate-800">
+          <div className="flex justify-end gap-3 pt-3 border-t border-[#E2E8F0]">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition-colors"
+              className="rounded-xl border border-[#E2E8F0] px-4 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors cursor-pointer"
             >
               {t('common.cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center gap-2 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-400 transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] px-4 py-2 text-xs font-bold text-white transition-colors disabled:opacity-50 shadow-sm cursor-pointer"
             >
               <Check className="h-4 w-4" />
               <span>{isSubmitting ? t('common.saving') : t('buildings.form.submit')}</span>

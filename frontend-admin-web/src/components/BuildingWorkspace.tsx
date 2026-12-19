@@ -193,39 +193,39 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Bar: Back link + Building Executive Headline */}
-      <div className="rounded-2xl border border-[#26334D] bg-[#131B2A] p-5 shadow-lg">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <button
               onClick={onBackToPortfolio}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC] transition-colors mb-2 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] hover:text-[#0284C7] transition-colors mb-2 cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{t('workspace.backToPortfolio')}</span>
             </button>
             <div className="flex items-center gap-3">
-              <div className="rounded-xl border border-[#26334D] bg-[#182234] p-2.5 text-[#3B82F6]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-[#0284C7]">
                 <Building2 className="h-6 w-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-xl font-bold tracking-tight text-[#F8FAFC]">
+                  <h1 className="text-xl font-bold tracking-tight text-[#0F172A]">
                     {building.name}
                   </h1>
                   <span
                     className={`rounded-md border px-2 py-0.5 text-[10px] font-mono font-bold uppercase ${
                       building.license_status === 'ACTIVE'
-                        ? 'border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]'
+                        ? 'border-[#BBF7D0] bg-[#DCFCE7] text-[#15803D]'
                         : building.license_status === 'TRIAL'
-                        ? 'border-[#3B82F6]/40 bg-[#3B82F6]/15 text-[#3B82F6]'
-                        : 'border-[#EF4444]/40 bg-[#EF4444]/15 text-[#EF4444]'
+                        ? 'border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]'
+                        : 'border-[#FECACA] bg-[#FEE2E2] text-[#B91C1C]'
                     }`}
                   >
                     {building.license_status}
                   </span>
                 </div>
-                <p className="text-xs text-[#94A3B8] mt-0.5">
-                  <span className="font-mono text-[#3B82F6]">{building.code_id}</span> • {building.tax_id} • {building.address}
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  <span className="font-mono font-semibold text-[#0284C7]">{building.code_id}</span> • {building.tax_id} • {building.address}
                 </p>
               </div>
             </div>
@@ -235,14 +235,14 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
             <button
               onClick={loadWorkspaceData}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#26334D] bg-[#182234] px-3 py-2 text-xs font-semibold text-[#E2E8F0] hover:bg-[#26334D]/50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer shadow-sm"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin text-[#3B82F6]' : 'text-[#94A3B8]'}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin text-[#0284C7]' : 'text-[#64748B]'}`} />
               <span>{t('common.retry')}</span>
             </button>
             <button
               onClick={() => onOpenExpenseModal(building)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-[#2563EB]/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{t('expenses.newExpense')}</span>
@@ -251,19 +251,19 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
         </div>
 
         {/* Tab Navigation Controls */}
-        <div className="mt-5 flex items-center gap-2 overflow-x-auto border-t border-[#26334D] pt-4 text-xs font-semibold">
+        <div className="mt-5 flex items-center gap-2 overflow-x-auto border-t border-[#E2E8F0] pt-4 text-xs font-semibold">
           <button
             onClick={() => switchTab('PAYMENTS')}
             className={`flex items-center gap-2 rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
               activeTab === 'PAYMENTS'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-[#94A3B8] hover:bg-[#182234] hover:text-[#F8FAFC]'
+                ? 'bg-[#0284C7] text-white shadow-sm'
+                : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
             }`}
           >
             <DollarSign className="h-4 w-4" />
             <span>{t('workspace.tabs.payments')}</span>
             {pendingPaymentsCount > 0 && (
-              <span className="rounded-full bg-[#F59E0B] px-1.5 py-0.2 text-[10px] font-bold text-[#0B0F17]">
+              <span className="rounded-full bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A] px-1.5 py-0.2 text-[10px] font-bold font-mono">
                 {pendingPaymentsCount}
               </span>
             )}
@@ -273,14 +273,14 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
             onClick={() => switchTab('FAILURES')}
             className={`flex items-center gap-2 rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
               activeTab === 'FAILURES'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-[#94A3B8] hover:bg-[#182234] hover:text-[#F8FAFC]'
+                ? 'bg-[#0284C7] text-white shadow-sm'
+                : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
             }`}
           >
             <AlertTriangle className="h-4 w-4" />
             <span>{t('workspace.tabs.failures')}</span>
             {openFailuresCount > 0 && (
-              <span className="rounded-full bg-[#EF4444] px-1.5 py-0.2 text-[10px] font-bold text-white">
+              <span className="rounded-full bg-[#FEE2E2] text-[#B91C1C] border border-[#FECACA] px-1.5 py-0.2 text-[10px] font-bold font-mono">
                 {openFailuresCount}
               </span>
             )}
@@ -290,8 +290,8 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
             onClick={() => switchTab('CIRCULARS')}
             className={`flex items-center gap-2 rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
               activeTab === 'CIRCULARS'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-[#94A3B8] hover:bg-[#182234] hover:text-[#F8FAFC]'
+                ? 'bg-[#0284C7] text-white shadow-sm'
+                : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
             }`}
           >
             <FileText className="h-4 w-4" />
@@ -302,8 +302,8 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
             onClick={() => switchTab('EXPENSES')}
             className={`flex items-center gap-2 rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
               activeTab === 'EXPENSES'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-[#94A3B8] hover:bg-[#182234] hover:text-[#F8FAFC]'
+                ? 'bg-[#0284C7] text-white shadow-sm'
+                : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
             }`}
           >
             <Layers className="h-4 w-4" />
@@ -314,8 +314,8 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
             onClick={() => switchTab('UNITS')}
             className={`flex items-center gap-2 rounded-xl px-3.5 py-2 transition-all cursor-pointer ${
               activeTab === 'UNITS'
-                ? 'bg-[#2563EB] text-white shadow-sm'
-                : 'text-[#94A3B8] hover:bg-[#182234] hover:text-[#F8FAFC]'
+                ? 'bg-[#0284C7] text-white shadow-sm'
+                : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
             }`}
           >
             <Building2 className="h-4 w-4" />
@@ -326,7 +326,7 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
 
       {/* Error state */}
       {errorMessage && (
-        <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-xs font-semibold text-[#EF4444] flex items-center justify-between">
+        <div className="rounded-xl border border-[#FECACA] bg-[#FEE2E2] p-4 text-xs font-semibold text-[#B91C1C] flex items-center justify-between">
           <span>{errorMessage}</span>
           <button onClick={loadWorkspaceData} className="underline cursor-pointer">
             {t('common.retry')}
@@ -334,99 +334,102 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
         </div>
       )}
 
-      {/* TAB 1: PAYMENTS AUDIT & VERIFICATION */}
+      {/* TAB 1: PAYMENTS AUDIT & CONCILIATION */}
       {activeTab === 'PAYMENTS' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
+              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
                 <span>{t('payments.title')}</span>
-                <span className="rounded bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-mono text-[#10B981] border border-[#10B981]/30">
+                <span className="rounded bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-mono text-[#15803D] font-bold border border-[#BBF7D0]">
                   HMAC SHA-256 AUDIT
                 </span>
               </h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">{t('payments.subtitle')}</p>
+              <p className="text-xs text-[#64748B] mt-0.5">{t('payments.subtitle')}</p>
             </div>
-            <div className="text-right text-xs text-[#94A3B8]">
-              <span className="font-bold text-[#F8FAFC]">{payments.length}</span> pagos registrados
+            <div className="text-right text-xs text-[#64748B]">
+              <span className="font-bold text-[#0F172A] font-mono">{payments.length}</span> pagos registrados
             </div>
           </div>
 
           {payments.length === 0 && !isLoading ? (
-            <div className="rounded-2xl border border-dashed border-[#26334D] bg-[#131B2A]/50 p-12 text-center">
+            <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#FFFFFF] p-12 text-center shadow-sm">
               <DollarSign className="mx-auto h-10 w-10 text-[#94A3B8] mb-2 opacity-50" />
-              <p className="text-sm font-semibold text-[#E2E8F0]">{t('payments.empty')}</p>
+              <p className="text-sm font-semibold text-[#0F172A]">{t('payments.empty')}</p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[#26334D] bg-[#131B2A] shadow-lg">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#26334D] bg-[#182234] text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">
+                  <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold text-[#475569] uppercase tracking-wider">
                     <tr>
                       <th className="px-4 py-3">{t('payments.table.unit')} / ID</th>
                       <th className="px-4 py-3">{t('payments.table.amount')}</th>
                       <th className="px-4 py-3">{t('payments.table.rate')}</th>
-                      <th className="px-4 py-3">{t('payments.table.amountUsd')}</th>
+                      <th className="px-4 py-3 text-right">{t('payments.table.amountUsd')}</th>
                       <th className="px-4 py-3">{t('payments.table.reference')}</th>
                       <th className="px-4 py-3">{t('payments.table.hmacHash')}</th>
                       <th className="px-4 py-3">{t('payments.table.status')}</th>
                       <th className="px-4 py-3 text-right">{t('payments.table.actions')}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#26334D]">
+                  <tbody className="divide-y divide-[#E2E8F0]">
                     {payments.map((p) => {
                       const isPending = p.status === 'PENDING_REVIEW';
                       const isVerified = p.status === 'VERIFIED';
                       return (
-                        <tr key={p.id} className="hover:bg-[#182234]/50 transition-colors">
+                        <tr key={p.id} className="hover:bg-[#F8FAFC] transition-colors">
                           <td className="px-4 py-3.5">
-                            <div className="font-mono font-bold text-[#F8FAFC] text-xs">
+                            <div className="font-mono font-bold text-[#0F172A] text-xs">
                               {p.unit_id ? p.unit_id.slice(0, 8) : 'GENERAL'}
                             </div>
-                            <div className="text-[10px] text-[#94A3B8] font-mono">
+                            <div className="text-[10px] text-[#64748B] font-mono">
                               {new Date(p.created_at).toLocaleDateString()}
                             </div>
                           </td>
                           <td className="px-4 py-3.5">
-                            <span className="font-mono font-bold text-[#F8FAFC]">
+                            <span className="font-mono font-bold text-[#0F172A] tabular-nums">
                               {parseFloat(p.amount_original).toFixed(2)} {p.currency_original}
                             </span>
-                            <div className="text-[10px] text-[#94A3B8] uppercase">
+                            <div className="text-[10px] text-[#64748B] uppercase">
                               {p.payment_method || 'TRANSFERENCIA'}
                             </div>
                           </td>
-                          <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                          <td className="px-4 py-3.5 font-mono text-[#64748B] tabular-nums">
                             {parseFloat(p.exchange_rate_applied).toFixed(4)}
                           </td>
-                          <td className="px-4 py-3.5 font-mono font-bold text-[#10B981]">
+                          <td className="px-4 py-3.5 font-mono font-bold text-[#15803D] tabular-nums text-right">
                             {formatMoney(p.amount_base_usd)}
                           </td>
-                          <td className="px-4 py-3.5 font-mono text-[#E2E8F0]">
+                          <td className="px-4 py-3.5 font-mono text-[#0F172A]">
                             {p.reference_number}
                           </td>
                           <td className="px-4 py-3.5">
                             {p.proof_hash ? (
-                              <div className="flex items-center gap-1 font-mono text-[10px] text-[#3B82F6] bg-[#3B82F6]/10 px-2 py-0.5 rounded border border-[#3B82F6]/20 max-w-[140px] truncate" title={p.proof_hash}>
+                              <div
+                                className="flex items-center gap-1 font-mono text-[10px] text-[#0284C7] bg-[#E0F2FE] px-2 py-0.5 rounded border border-[#BAE6FD] max-w-[140px] truncate"
+                                title={p.proof_hash}
+                              >
                                 <KeyRound className="h-3 w-3 flex-shrink-0" />
                                 <span className="truncate">{p.proof_hash.slice(0, 14)}...</span>
                               </div>
                             ) : (
-                              <span className="text-[10px] text-[#94A3B8]">No asignado</span>
+                              <span className="text-[10px] text-[#64748B]">No asignado</span>
                             )}
                           </td>
                           <td className="px-4 py-3.5">
                             <span
-                              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold ${
+                              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-bold ${
                                 isVerified
-                                  ? 'border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]'
+                                  ? 'border-[#BBF7D0] bg-[#DCFCE7] text-[#15803D]'
                                   : isPending
-                                  ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#F59E0B]'
-                                  : 'border-[#EF4444]/40 bg-[#EF4444]/15 text-[#EF4444]'
+                                  ? 'border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]'
+                                  : 'border-[#FECACA] bg-[#FEE2E2] text-[#B91C1C]'
                               }`}
                             >
-                              {isVerified && <CheckCircle2 className="h-3 w-3" />}
-                              {isPending && <Clock className="h-3 w-3" />}
-                              {!isVerified && !isPending && <XCircle className="h-3 w-3" />}
+                              {isVerified && <CheckCircle2 className="h-3.5 w-3.5" />}
+                              {isPending && <Clock className="h-3.5 w-3.5" />}
+                              {!isVerified && !isPending && <XCircle className="h-3.5 w-3.5" />}
                               <span>{t(`payments.status.${p.status}`)}</span>
                             </span>
                           </td>
@@ -435,7 +438,7 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                               <div className="flex items-center justify-end gap-1.5">
                                 <button
                                   onClick={() => handleVerifyPayment(p.id, 'VERIFIED')}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-[#10B981] hover:bg-[#059669] text-[#0B0F17] font-bold px-2.5 py-1 text-[11px] shadow-sm transition-all cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white font-bold px-2.5 py-1 text-[11px] shadow-sm transition-all cursor-pointer"
                                   title={t('payments.actions.verify')}
                                 >
                                   <Check className="h-3 w-3" />
@@ -443,7 +446,7 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                                 </button>
                                 <button
                                   onClick={() => handleVerifyPayment(p.id, 'REJECTED')}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-[#EF4444]/50 bg-[#EF4444]/15 hover:bg-[#EF4444]/30 text-[#EF4444] font-semibold px-2 py-1 text-[11px] transition-all cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-[#FECACA] bg-[#FEE2E2] hover:bg-[#FEE2E2]/80 text-[#B91C1C] font-semibold px-2 py-1 text-[11px] transition-all cursor-pointer"
                                   title={t('payments.actions.reject')}
                                 >
                                   <XCircle className="h-3 w-3" />
@@ -451,8 +454,8 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                                 </button>
                               </div>
                             ) : (
-                              <span className="text-[11px] text-[#94A3B8] font-mono">
-                                {p.verified_at ? new Date(p.verified_at).toLocaleDateString() : 'Auditoría completada'}
+                              <span className="text-[11px] text-[#64748B] font-mono">
+                                {p.verified_at ? new Date(p.verified_at).toLocaleDateString() : 'Conciliado'}
                               </span>
                             )}
                           </td>
@@ -472,23 +475,23 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2">
+              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
                 <span>{t('failures.title')}</span>
-                <span className="rounded bg-[#3B82F6]/15 px-2 py-0.5 text-[10px] font-mono text-[#3B82F6] border border-[#3B82F6]/30">
+                <span className="rounded bg-[#E0F2FE] px-2 py-0.5 text-[10px] font-mono text-[#0284C7] font-bold border border-[#BAE6FD]">
                   REAL-TIME RESIDENT SYNC
                 </span>
               </h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">{t('failures.subtitle')}</p>
+              <p className="text-xs text-[#64748B] mt-0.5">{t('failures.subtitle')}</p>
             </div>
-            <div className="text-right text-xs text-[#94A3B8]">
-              <span className="font-bold text-[#EF4444]">{openFailuresCount}</span> abiertas
+            <div className="text-right text-xs text-[#64748B]">
+              <span className="font-bold text-[#B91C1C] font-mono">{openFailuresCount}</span> abiertas
             </div>
           </div>
 
           {failures.length === 0 && !isLoading ? (
-            <div className="rounded-2xl border border-dashed border-[#26334D] bg-[#131B2A]/50 p-12 text-center">
+            <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#FFFFFF] p-12 text-center shadow-sm">
               <AlertTriangle className="mx-auto h-10 w-10 text-[#94A3B8] mb-2 opacity-50" />
-              <p className="text-sm font-semibold text-[#E2E8F0]">{t('failures.empty')}</p>
+              <p className="text-sm font-semibold text-[#0F172A]">{t('failures.empty')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -496,21 +499,21 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                 const getSeverityStyle = () => {
                   switch (f.severity) {
                     case 'CRITICAL':
-                      return 'border-[#EF4444]/40 bg-[#EF4444]/15 text-[#EF4444]';
+                      return 'border-[#FECACA] bg-[#FEE2E2] text-[#B91C1C]';
                     case 'HIGH':
-                      return 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#F59E0B]';
+                      return 'border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]';
                     case 'MEDIUM':
-                      return 'border-[#3B82F6]/40 bg-[#3B82F6]/15 text-[#3B82F6]';
+                      return 'border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]';
                     case 'LOW':
                     default:
-                      return 'border-[#94A3B8]/40 bg-[#94A3B8]/15 text-[#94A3B8]';
+                      return 'border-[#E2E8F0] bg-[#F1F5F9] text-[#475569]';
                   }
                 };
 
                 return (
                   <div
                     key={f.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#26334D] bg-[#131B2A] p-5 shadow-md"
+                    className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-2">
@@ -519,7 +522,7 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                             {t(`failures.severity.${f.severity}`)}
                           </span>
                           {f.audio_dictation_url && (
-                            <span className="inline-flex items-center gap-1 rounded-md border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#3B82F6]">
+                            <span className="inline-flex items-center gap-1 rounded-md border border-[#BAE6FD] bg-[#E0F2FE] px-1.5 py-0.5 text-[10px] font-semibold text-[#0284C7]">
                               <Mic className="h-3 w-3" />
                               <span>{t('failures.voiceNote')}</span>
                             </span>
@@ -528,30 +531,30 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                         <span
                           className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold ${
                             f.is_resolved
-                              ? 'border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]'
-                              : 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#F59E0B]'
+                              ? 'border-[#BBF7D0] bg-[#DCFCE7] text-[#15803D]'
+                              : 'border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]'
                           }`}
                         >
                           {f.is_resolved ? t('failures.status.resolved') : t('failures.status.open')}
                         </span>
                       </div>
 
-                      <h3 className="font-bold text-[#F8FAFC] text-sm mb-1">{f.title}</h3>
-                      <p className="text-xs text-[#94A3B8] leading-relaxed line-clamp-3 mb-3">
+                      <h3 className="font-bold text-[#0F172A] text-sm mb-1">{f.title}</h3>
+                      <p className="text-xs text-[#64748B] leading-relaxed line-clamp-3 mb-3">
                         {f.description}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-[#26334D] text-xs">
-                      <span className="text-[11px] font-mono text-[#94A3B8]">
+                    <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0] text-xs">
+                      <span className="text-[11px] font-mono text-[#64748B]">
                         {new Date(f.created_at).toLocaleString()}
                       </span>
                       <button
                         onClick={() => handleToggleResolveFailure(f.id, f.is_resolved)}
                         className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                           f.is_resolved
-                            ? 'border border-[#26334D] bg-[#182234] text-[#94A3B8] hover:text-[#F8FAFC]'
-                            : 'bg-[#10B981] text-[#0B0F17] hover:bg-[#059669]'
+                            ? 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:bg-[#F1F5F9]'
+                            : 'bg-[#15803D] text-white hover:bg-[#166534] shadow-sm'
                         }`}
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
@@ -570,15 +573,15 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
       {activeTab === 'CIRCULARS' && (
         <div className="space-y-6">
           {/* Publication Form */}
-          <div className="rounded-2xl border border-[#26334D] bg-[#131B2A] p-5 shadow-lg">
-            <h2 className="text-base font-bold text-[#F8FAFC] flex items-center gap-2 mb-1">
-              <FileText className="h-5 w-5 text-[#3B82F6]" />
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm">
+            <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2 mb-1">
+              <FileText className="h-5 w-5 text-[#0284C7]" />
               <span>{t('circulars.newNotice')}</span>
             </h2>
-            <p className="text-xs text-[#94A3B8] mb-4">{t('circulars.subtitle')}</p>
+            <p className="text-xs text-[#64748B] mb-4">{t('circulars.subtitle')}</p>
 
             {noticeSuccessMessage && (
-              <div className="mb-4 rounded-xl border border-[#10B981]/40 bg-[#10B981]/15 p-3 text-xs font-bold text-[#10B981] flex items-center gap-2">
+              <div className="mb-4 rounded-xl border border-[#BBF7D0] bg-[#DCFCE7] p-3 text-xs font-bold text-[#15803D] flex items-center gap-2">
                 <Check className="h-4 w-4" />
                 <span>{t('common.success')} El aviso se encuentra ahora activo en la app del residente.</span>
               </div>
@@ -586,7 +589,7 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
 
             <form onSubmit={handleCreateCircular} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#E2E8F0] mb-1">
+                <label className="block text-xs font-bold text-[#0F172A] mb-1">
                   {t('circulars.form.title')}
                 </label>
                 <input
@@ -595,12 +598,12 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                   onChange={(e) => setNoticeTitle(e.target.value)}
                   placeholder={t('circulars.form.titlePlaceholder')}
                   required
-                  className="w-full rounded-xl border border-[#26334D] bg-[#182234] px-3.5 py-2 text-xs text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none shadow-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#E2E8F0] mb-1">
+                <label className="block text-xs font-bold text-[#0F172A] mb-1">
                   {t('circulars.form.content')}
                 </label>
                 <textarea
@@ -609,7 +612,7 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                   placeholder={t('circulars.form.contentPlaceholder')}
                   rows={3}
                   required
-                  className="w-full rounded-xl border border-[#26334D] bg-[#182234] px-3.5 py-2 text-xs text-[#F8FAFC] placeholder-[#94A3B8] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-2 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none shadow-sm"
                 />
               </div>
 
@@ -619,20 +622,20 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                     type="checkbox"
                     checked={noticeIsUrgent}
                     onChange={(e) => setNoticeIsUrgent(e.target.checked)}
-                    className="h-4 w-4 rounded border-[#26334D] bg-[#182234] text-[#EF4444] focus:ring-0 focus:outline-none cursor-pointer"
+                    className="h-4 w-4 rounded border-[#E2E8F0] text-[#B91C1C] focus:ring-0 cursor-pointer"
                   />
                   <div>
-                    <span className="text-xs font-bold text-[#F8FAFC]">
+                    <span className="text-xs font-bold text-[#0F172A]">
                       {t('circulars.form.urgentLabel')}
                     </span>
-                    <p className="text-[11px] text-[#94A3B8]">{t('circulars.form.urgentHelp')}</p>
+                    <p className="text-[11px] text-[#64748B]">{t('circulars.form.urgentHelp')}</p>
                   </div>
                 </label>
 
                 <button
                   type="submit"
                   disabled={isPublishingNotice}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#2563EB]/25 transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all cursor-pointer disabled:opacity-50"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{isPublishingNotice ? t('common.saving') : t('circulars.form.publish')}</span>
@@ -643,45 +646,45 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
 
           {/* List of Issued Circulars */}
           <div className="space-y-3">
-            <h3 className="text-sm font-bold text-[#F8FAFC]">{t('circulars.title')} ({circulars.length})</h3>
+            <h3 className="text-sm font-bold text-[#0F172A]">{t('circulars.title')} ({circulars.length})</h3>
 
             {circulars.length === 0 && !isLoading ? (
-              <div className="rounded-2xl border border-dashed border-[#26334D] bg-[#131B2A]/50 p-12 text-center">
+              <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#FFFFFF] p-12 text-center shadow-sm">
                 <FileText className="mx-auto h-10 w-10 text-[#94A3B8] mb-2 opacity-50" />
-                <p className="text-sm font-semibold text-[#E2E8F0]">{t('circulars.empty')}</p>
+                <p className="text-sm font-semibold text-[#0F172A]">{t('circulars.empty')}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {circulars.map((c) => (
                   <div
                     key={c.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#26334D] bg-[#131B2A] p-5 shadow-md"
+                    className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-2">
                         {c.is_urgent ? (
-                          <span className="rounded-md border border-[#EF4444]/40 bg-[#EF4444]/15 px-2 py-0.5 text-[10px] font-mono font-bold text-[#EF4444]">
+                          <span className="rounded-md border border-[#FECACA] bg-[#FEE2E2] px-2 py-0.5 text-[10px] font-mono font-bold text-[#B91C1C]">
                             {t('circulars.urgentBadge')}
                           </span>
                         ) : (
-                          <span className="rounded-md border border-[#26334D] bg-[#182234] px-2 py-0.5 text-[10px] font-mono text-[#94A3B8]">
+                          <span className="rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-mono text-[#475569] font-semibold">
                             OFICIAL
                           </span>
                         )}
-                        <span className="text-[11px] font-mono text-[#94A3B8]">
+                        <span className="text-[11px] font-mono text-[#64748B]">
                           {new Date(c.created_at).toLocaleDateString()}
                         </span>
                       </div>
 
-                      <h4 className="font-bold text-[#F8FAFC] text-sm mb-2">{c.title}</h4>
-                      <p className="text-xs text-[#94A3B8] leading-relaxed whitespace-pre-line">
+                      <h4 className="font-bold text-[#0F172A] text-sm mb-2">{c.title}</h4>
+                      <p className="text-xs text-[#64748B] leading-relaxed whitespace-pre-line">
                         {c.content}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#26334D] flex items-center justify-between text-[11px] text-[#94A3B8]">
+                    <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] text-[#64748B]">
                       <span>Sincronizado con app residente</span>
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#10B981]" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#15803D]" />
                     </div>
                   </div>
                 ))}
@@ -696,14 +699,14 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#F8FAFC]">{t('expenses.title')}</h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">
+              <h2 className="text-base font-bold text-[#0F172A]">{t('expenses.title')}</h2>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Gastos comunes operativos convertidos con motor multi-moneda (USD / VES / EUR / COP).
               </p>
             </div>
             <button
               onClick={() => onOpenExpenseModal(building)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 py-2 text-xs font-bold text-white shadow-md transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{t('expenses.newExpense')}</span>
@@ -711,48 +714,48 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
           </div>
 
           {expenses.length === 0 && !isLoading ? (
-            <div className="rounded-2xl border border-dashed border-[#26334D] bg-[#131B2A]/50 p-12 text-center">
+            <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#FFFFFF] p-12 text-center shadow-sm">
               <Layers className="mx-auto h-10 w-10 text-[#94A3B8] mb-2 opacity-50" />
-              <p className="text-sm font-semibold text-[#E2E8F0]">No hay gastos registrados para este mes.</p>
+              <p className="text-sm font-semibold text-[#0F172A]">No hay gastos registrados para este mes.</p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[#26334D] bg-[#131B2A] shadow-lg">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#26334D] bg-[#182234] text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">
+                  <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold text-[#475569] uppercase tracking-wider">
                     <tr>
                       <th className="px-4 py-3">Concepto</th>
                       <th className="px-4 py-3">Categoría</th>
                       <th className="px-4 py-3">Factura Original</th>
                       <th className="px-4 py-3">Tasa & Fuente</th>
-                      <th className="px-4 py-3">Base USD</th>
+                      <th className="px-4 py-3 text-right">Base USD</th>
                       <th className="px-4 py-3">Fecha</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#26334D]">
+                  <tbody className="divide-y divide-[#E2E8F0]">
                     {expenses.map((e) => (
-                      <tr key={e.id} className="hover:bg-[#182234]/50 transition-colors">
-                        <td className="px-4 py-3.5 font-bold text-[#F8FAFC]">
+                      <tr key={e.id} className="hover:bg-[#F8FAFC] transition-colors">
+                        <td className="px-4 py-3.5 font-bold text-[#0F172A]">
                           <div>{e.title}</div>
                           {e.description && (
-                            <div className="text-[11px] font-normal text-[#94A3B8]">{e.description}</div>
+                            <div className="text-[11px] font-normal text-[#64748B]">{e.description}</div>
                           )}
                         </td>
                         <td className="px-4 py-3.5">
-                          <span className="rounded-md border border-[#26334D] bg-[#182234] px-2 py-0.5 text-[10px] font-mono font-semibold text-[#94A3B8]">
+                          <span className="rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-mono font-semibold text-[#475569]">
                             {e.category}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5 font-mono font-bold text-[#F8FAFC]">
+                        <td className="px-4 py-3.5 font-mono font-bold text-[#0F172A] tabular-nums">
                           {parseFloat(e.amount_original).toFixed(2)} {e.currency_original}
                         </td>
-                        <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                        <td className="px-4 py-3.5 font-mono text-[#64748B] tabular-nums">
                           {parseFloat(e.exchange_rate_applied).toFixed(4)} ({e.rate_source})
                         </td>
-                        <td className="px-4 py-3.5 font-mono font-bold text-[#10B981]">
+                        <td className="px-4 py-3.5 font-mono font-bold text-[#15803D] tabular-nums text-right">
                           {formatMoney(e.amount_base_usd)}
                         </td>
-                        <td className="px-4 py-3.5 text-[#94A3B8] font-mono">
+                        <td className="px-4 py-3.5 text-[#64748B] font-mono">
                           {new Date(e.created_at).toLocaleDateString()}
                         </td>
                       </tr>
@@ -770,24 +773,24 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#F8FAFC]">{t('units.title')}</h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">{t('units.subtitle')}</p>
+              <h2 className="text-base font-bold text-[#0F172A]">{t('units.title')}</h2>
+              <p className="text-xs text-[#64748B] mt-0.5">{t('units.subtitle')}</p>
             </div>
-            <div className="text-right text-xs text-[#94A3B8]">
-              <span className="font-bold text-[#F8FAFC]">{units.length}</span> unidades activas
+            <div className="text-right text-xs text-[#64748B]">
+              <span className="font-bold text-[#0F172A] font-mono">{units.length}</span> unidades activas
             </div>
           </div>
 
           {units.length === 0 && !isLoading ? (
-            <div className="rounded-2xl border border-dashed border-[#26334D] bg-[#131B2A]/50 p-12 text-center">
+            <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#FFFFFF] p-12 text-center shadow-sm">
               <Building2 className="mx-auto h-10 w-10 text-[#94A3B8] mb-2 opacity-50" />
-              <p className="text-sm font-semibold text-[#E2E8F0]">{t('units.empty')}</p>
+              <p className="text-sm font-semibold text-[#0F172A]">{t('units.empty')}</p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[#26334D] bg-[#131B2A] shadow-lg">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#26334D] bg-[#182234] text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">
+                  <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold text-[#475569] uppercase tracking-wider">
                     <tr>
                       <th className="px-4 py-3">{t('units.table.unitNumber')}</th>
                       <th className="px-4 py-3">{t('units.table.floor')}</th>
@@ -796,23 +799,23 @@ export const BuildingWorkspace: React.FC<BuildingWorkspaceProps> = ({
                       <th className="px-4 py-3">{t('units.table.status')}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#26334D]">
+                  <tbody className="divide-y divide-[#E2E8F0]">
                     {units.map((u) => (
-                      <tr key={u.id} className="hover:bg-[#182234]/50 transition-colors">
-                        <td className="px-4 py-3.5 font-bold font-mono text-[#F8FAFC] text-sm">
+                      <tr key={u.id} className="hover:bg-[#F8FAFC] transition-colors">
+                        <td className="px-4 py-3.5 font-bold font-mono text-[#0F172A] text-sm">
                           {u.unit_number}
                         </td>
-                        <td className="px-4 py-3.5 font-mono text-[#94A3B8]">
+                        <td className="px-4 py-3.5 font-mono text-[#64748B]">
                           {u.floor || 'N/A'}
                         </td>
-                        <td className="px-4 py-3.5 font-mono font-bold text-[#3B82F6]">
+                        <td className="px-4 py-3.5 font-mono font-bold text-[#0284C7] tabular-nums">
                           {parseFloat(u.aliquot_percentage).toFixed(4)}%
                         </td>
-                        <td className="px-4 py-3.5 font-mono text-[11px] text-[#94A3B8]">
+                        <td className="px-4 py-3.5 font-mono text-[11px] text-[#64748B]">
                           {u.owner_user_id ? u.owner_user_id.slice(0, 13) + '...' : 'Sin Asignar'}
                         </td>
                         <td className="px-4 py-3.5">
-                          <span className="rounded-md border border-[#10B981]/40 bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-semibold text-[#10B981]">
+                          <span className="rounded-md border border-[#BBF7D0] bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-semibold text-[#15803D]">
                             SOLVENTE
                           </span>
                         </td>

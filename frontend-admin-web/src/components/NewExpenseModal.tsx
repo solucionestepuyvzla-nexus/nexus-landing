@@ -75,33 +75,33 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="relative w-full max-w-xl rounded-2xl border border-slate-700 bg-[#0B0F19] p-6 shadow-2xl my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+      <div className="relative w-full max-w-xl rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl my-8">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
+          className="absolute top-4 right-4 rounded-lg p-2 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors"
           aria-label={t('common.cancel')}
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="flex items-center gap-3 mb-5">
-          <div className="rounded-xl bg-emerald-950/60 border border-emerald-800 p-2.5 text-emerald-400">
+          <div className="rounded-xl bg-[#DCFCE7] border border-[#BBF7D0] p-2.5 text-[#15803D]">
             <Receipt className="h-6 w-6" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="text-lg font-bold text-[#0F172A]">
               {t('expenses.modalTitle')}
             </h2>
-            <p className="text-xs text-slate-400">
-              Edificio: <span className="font-semibold text-cyan-400">{building.name}</span>
+            <p className="text-xs text-[#64748B]">
+              Edificio: <span className="font-semibold text-[#0284C7]">{building.name}</span>
             </p>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
               {t('expenses.form.expenseTitle')} *
             </label>
             <input
@@ -111,20 +111,20 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
               value={formData.title}
               onChange={handleChange}
               placeholder={t('expenses.form.expenseTitlePlaceholder')}
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] placeholder-[#94A3B8] focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 {t('expenses.form.category')} *
               </label>
               <select
                 name="category"
                 value={formData.category}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
               >
                 <option value="WATER">{t('expenses.category.WATER')}</option>
                 <option value="ELECTRICITY">{t('expenses.category.ELECTRICITY')}</option>
@@ -139,7 +139,7 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 {t('expenses.form.billingMonth')} *
               </label>
               <input
@@ -148,21 +148,21 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
                 required
                 value={formData.billing_month}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none font-mono"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] font-mono"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 {t('expenses.form.currencyOriginal')} *
               </label>
               <select
                 name="currency_original"
                 value={formData.currency_original}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7]"
               >
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
@@ -172,7 +172,7 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 {t('expenses.form.amountOriginal')} *
               </label>
               <input
@@ -183,12 +183,12 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
                 required
                 value={formData.amount_original}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none font-mono"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                 {t('expenses.form.exchangeRate')} *
               </label>
               <input
@@ -199,29 +199,29 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
                 required
                 value={formData.exchange_rate_applied}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none font-mono"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] font-mono"
               />
             </div>
           </div>
 
           {/* Real-time Normalized Conversion Box */}
-          <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <Calculator className="h-4 w-4 text-cyan-400" />
+          <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs text-[#64748B]">
+              <Calculator className="h-4 w-4 text-[#0284C7]" />
               <span>{t('expenses.form.amountBaseUsd')}:</span>
             </div>
             <div className="text-right">
-              <span className="font-mono font-bold text-emerald-400 text-sm">
+              <span className="font-mono font-bold text-[#15803D] text-sm">
                 ${usdEquivalent.toFixed(2)} USD
               </span>
-              <p className="text-[10px] text-slate-500">
+              <p className="text-[10px] text-[#94A3B8]">
                 (Visual: {formatMoney(usdEquivalent.toFixed(2))})
               </p>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
               {t('expenses.form.description')}
             </label>
             <textarea
@@ -230,22 +230,22 @@ export const NewExpenseModal: React.FC<NewExpenseModalProps> = ({ isOpen, onClos
               value={formData.description}
               onChange={handleChange}
               placeholder={t('expenses.form.descriptionPlaceholder')}
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none resize-none"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] placeholder-[#94A3B8] focus:border-[#0284C7] focus:outline-none focus:ring-1 focus:ring-[#0284C7] resize-none"
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-slate-800">
+          <div className="flex justify-end gap-3 pt-3 border-t border-[#E2E8F0]">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition-colors"
+              className="rounded-xl border border-[#E2E8F0] px-4 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F1F5F9] transition-colors"
             >
               {t('common.cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-[#0284C7] px-4 py-2 text-xs font-bold text-white hover:bg-[#0369A1] transition-colors disabled:opacity-50"
             >
               <Check className="h-4 w-4" />
               <span>{isSubmitting ? t('common.saving') : t('expenses.form.submit')}</span>
